@@ -2,7 +2,8 @@
 
 ## Preface
 
-  Writing service interfaces is a popular way to logically seperate sections of code for good reason: It makes code more manageable. You have probably come across these services no matter what language you have used. Let's look at a simple example of a service implemented in scala with a trait: (Footnote: We use traits to define the service because we want to seperate the implementation from the interface. This makes refactoring and maintaining easier)
+  Writing service interfaces is a popular way to logically seperate sections of code for good reason: It makes code more manageable. You have probably come across these services no matter what language you have used. Let's look at a simple example of a service implemented in scala with a trait: 
+(Footnote: We use traits to define the service because we want to seperate the implementation from the interface. This makes refactoring and maintaining easier)
 
 ```scala
 trait UserRepo {

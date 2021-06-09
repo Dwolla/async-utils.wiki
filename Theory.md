@@ -84,13 +84,13 @@ def liftUserRepoToF[F[_]: Async](futRepo: UserRepo[Future]): UserRepo[F] =
   new UserRepo[F] {
     override def getUser(userId: Int): F[User] = Async[F].fromFuture(Async[F].delay(futRep.getUser(userId)))
     override def addUser(user: User): F[Int] = Async[F].fromFuture(Async[F].delay(futRep.addUser(user)))
-    override def deleteUser(userId: Int): F[Unit] = Asyync[F].fromFuture(Async[F].delay(futRep.deleteUser(userId)))
+    override def deleteUser(userId: Int): F[Unit] = Async[F].fromFuture(Async[F].delay(futRep.deleteUser(userId)))
   }
 ```
 
 This version uses *context bound* syntax, and it is exactly equivalent to the previous example except the `implicit Async[F]` no longer has a name, so we cant call it directly. We have to use `Async.apply[F]` which is basically the same as `implicitly:Async[F]` (i.e. it's just grabbing the implicit `Async[F]` without needing to use its name)
 
-If you would like to learn more about this style of writing services, it is generally referred to as *final tagless* or *tagless final*. Why is it called that? [It's complicated](google.com), but first it might be more helpful if we explore [why you should be using it](google.com)
+If you would like to learn more about this style of writing services, it is generally referred to as *final tagless* or *tagless final*. Why is it called that? [It's complicated](https://gist.github.com/mmenestret/0b746cfd650796a639723ee74a3de302), but first it might be more helpful if we explore [why you should be using it](https://www.becompany.ch/en/blog/2020/04/14/tagless-final-best-practices)
 
 Now we have a way to rewrite our `Future` services safely in any effect monad we want! But that's not good enough! Here we run into the eternal struggle of programmers: is there a simpler way to do all of this? Currently we basically need to rewrite the entire service with `Async.delay` and `Async.fromFuture`, but we're basically writing the same exact thing for each method. Intuitively it feels like we should be able to capture the basic idea of translating `Future => F`. Then once we have something like that, we can make a function that will translate the service for us:
 

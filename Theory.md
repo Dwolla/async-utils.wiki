@@ -64,7 +64,6 @@ def liftUserRepoToIO(futRepo: UserRepo[Future]): UserRepo[IO] =
   }
 ```
 
-absolutely
 Other effect monads usually have their own version of `IO.fromFuture`, so we can instead use a cats typeclass to ensure that our chosen effect monad can *lift* `Future`s. We can accomplish that with the `cats.effect.Async` typeclass. We use the typeclass by requiring an implicit parameter of the right type. So rather than directly using `IO` we can write:
 
 ```scala

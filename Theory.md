@@ -25,7 +25,7 @@ trait UserRepo {
 
 You can tell from the type itself now: these are operations that take time, and may even fail. This makes it easier to write code that can execute concurrently, and that handles failure well.
 
-`Future` is not quite the end of the story though... There is one thing that is not ideal about the `Future`: it breaks referrential transparency (in other words: it executes when you define it as opposed to when you use it). I'll avoid going too far into what this is and why it is a bad thing, but if you're curious you can check out [this](google.com) article that explains it pretty well.
+`Future` is not quite the end of the story though... There is one thing that is not ideal about the `Future`: it breaks referential transparency (in other words: it executes when you define it as opposed to when you use it). I'll avoid going too far into what this is and why it is a bad thing, but if you're curious you can check out [this](https://sderosiaux.medium.com/are-scala-futures-the-past-69bd62b9c001) article that explains it pretty well.
 
 ## Avoiding Futures
 
